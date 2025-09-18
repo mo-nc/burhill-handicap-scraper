@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.burhill.handicapscraper</string>
+
+    <!-- Run daily at 05:00 GMT (use StartCalendarInterval). Note: macOS launchd uses the local timezone. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key><integer>5</integer>
+        <key>Minute</key><integer>0</integer>
+    </dict>
+
+    <!-- Adjust WorkingDirectory to your cloned repo path -->
+    <key>WorkingDirectory</key>
+    <string>/Users/USERNAME/Desktop/burhill-handicap-scraper</string>
+
+    <!-- Path to Python within the virtual environment -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/USERNAME/Desktop/burhill-handicap-scraper/.venv/bin/python</string>
+        <string>-m</string>
+        <string>src.main</string>
+        <string>--output</string>
+        <string>handicaps_$(date +%Y%m%d).csv</string>
+        <string>--gdrive</string>
+        <!-- optionally: --gdrive-folder <FOLDER_ID> -->
+    </array>
+
+    <!-- Ensure environment variables (like credentials) are loaded -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>BURHILL_USERNAME</key><string>your_username</string>
+        <key>BURHILL_PASSWORD</key><string>your_password</string>
+        <!-- If using Drive upload: -->
+        <key>GOOGLE_APPLICATION_CREDENTIALS</key><string>/path/to/service_account.json</string>
+        <key>TZ</key><string>UTC</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/USERNAME/Library/Logs/burhill_handicap_scraper.out</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/USERNAME/Library/Logs/burhill_handicap_scraper.err</string>
+
+    <!-- KeepAlive not needed; it's a daily run -->
+</dict>
+</plist>

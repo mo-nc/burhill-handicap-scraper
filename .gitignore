@@ -1,0 +1,61 @@
+# Python bytecode / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Distribution / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+
+# Logs / temp
+*.log
+*.tmp
+
+# Environment & credentials
+.env
+.env.*
+!*.example
+# Google credentials JSON
+*credentials.json
+*service_account*.json
+
+# Generated CSV exports
+handicaps_*.csv
+*.csv
+!handicaps.csv   # if you keep a canonical sample
+
+# pytest cache
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage*
+
+# mypy / type check
+.mypy_cache/
+.dmypy.json
+.pyre/
+
+# Cache
+.cache/
+
+# Local scripts not for commit
+scripts/local_*/
+
+player_names.txt
